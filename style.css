@@ -1,0 +1,304 @@
+/* ===== 手绘童话风格基础 ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s ease-out;
+}
+
+.animate-wiggle {
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+/* ===== 纸张纹理背景 ===== */
+body {
+  background-color: #FFF8F0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 200, 150, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 180, 120, 0.06) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* ===== 手绘边框卡片 ===== */
+.hand-drawn-card {
+  background: white;
+  border: 2px solid #5A3E2B;
+  border-radius: 12px;
+  box-shadow:
+    3px 3px 0 #5A3E2B,
+    inset 0 0 0 1px rgba(90, 62, 43, 0.05);
+  position: relative;
+}
+
+.hand-drawn-card::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 1px dashed rgba(90, 62, 43, 0.15);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+/* ===== 手绘按钮 ===== */
+.hand-drawn-btn {
+  border: 2px solid #5A3E2B;
+  border-radius: 2rem;
+  position: relative;
+  transition: all 0.2s ease;
+  box-shadow: 3px 3px 0 #5A3E2B;
+}
+
+.hand-drawn-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 4px 4px 0 #5A3E2B;
+}
+
+.hand-drawn-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 1px 1px 0 #5A3E2B;
+}
+
+/* ===== 手绘输入框 ===== */
+.hand-drawn-input {
+  border: 2px solid #D4B896;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.hand-drawn-input:focus {
+  border-color: #FF8C42;
+  box-shadow: 3px 3px 0 rgba(255, 140, 66, 0.3);
+  outline: none;
+}
+
+/* ===== 装饰元素 ===== */
+.deco-star {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  opacity: 0.15;
+}
+
+.deco-star::before {
+  content: '★';
+  font-size: 20px;
+  color: #FF8C42;
+}
+
+.deco-cloud {
+  position: absolute;
+  opacity: 0.08;
+}
+
+.deco-cloud::before {
+  content: '☁';
+  font-size: 40px;
+  color: #5A3E2B;
+}
+
+/* ===== 风格选择器 ===== */
+.style-card {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.style-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(90, 62, 43, 0.15);
+}
+
+.style-card.selected {
+  border-color: #FF8C42;
+  box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.2), 3px 3px 0 #FF8C42;
+}
+
+.style-card .style-preview {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+/* ===== 历史记录抽屉 ===== */
+.history-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  max-width: 90vw;
+  background: white;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+.history-drawer.open {
+  transform: translateX(0);
+}
+
+.history-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 49;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.history-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.history-item {
+  border: 1px solid rgba(212, 184, 150, 0.3);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-item:hover {
+  background: #FFF8F0;
+  border-color: #FF8C42;
+}
+
+/* ===== 封面编辑弹窗 ===== */
+.cover-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.cover-modal .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.cover-modal .content {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== 原有样式适配 ===== */
+.story-textarea:focus {
+  box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.2);
+}
+
+.page-transition {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.btn-generate:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+}
+
+.btn-generate:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.preview-image {
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ===== 标题字体 ===== */
+.title-font {
+  font-family: 'ZCOOL KuaiLe', cursive;
+}
+
+/* ===== Scrollbar styling ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFD4B8;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF8C42;
+}
+
+/* ===== Toast 提示 ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #5A3E2B;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
